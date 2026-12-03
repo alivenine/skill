@@ -1,0 +1,125 @@
+/* Liquid Glass style — portable CSS tokens and recipes (v1, 2026-12-03)
+   Glass belongs to the floating control layer only. Content stays flat. */
+
+:root {
+  /* Shape: capsule for controls, concentric radii for panels */
+  --lg-r-xs: 8px; --lg-r-sm: 12px; --lg-r-md: 16px; --lg-r-lg: 22px; --lg-r-xl: 28px; --lg-r-pill: 999px;
+  --lg-space: 8px;                      /* 4/8 rhythm */
+  --lg-target: 44px;                    /* minimum hit target */
+
+  /* Type */
+  --lg-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Noto Sans Thai", system-ui, sans-serif;
+
+  /* Accent (Apple system blue) and status, light */
+  --lg-accent: rgb(0 136 255);
+  --lg-good: rgb(52 199 89); --lg-warn: rgb(255 141 40); --lg-bad: rgb(255 56 60);
+
+  /* Content layer (flat) */
+  --lg-bg: rgb(242 242 247);
+  --lg-surface: rgb(255 255 255);
+  --lg-ink: rgb(0 0 0 / 0.88);
+  --lg-ink-2: rgb(60 60 67 / 0.62);
+  --lg-separator: rgb(60 60 67 / 0.18);
+
+  /* Glass: regular (legible) */
+  --lg-glass-fill: rgb(255 255 255 / 0.58);
+  --lg-glass-blur: 22px;
+  --lg-glass-sat: 180%;
+  --lg-glass-rim: rgb(255 255 255 / 0.75);    /* top specular edge */
+  --lg-glass-sheen: rgb(255 255 255 / 0.28);  /* soft top-down light across the surface */
+  --lg-glass-edge: rgb(0 0 0 / 0.08);         /* outer hairline for definition */
+  --lg-glass-shadow: 0 8px 24px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.08);
+  /* Glass: clear (over media only) */
+  --lg-clear-fill: rgb(255 255 255 / 0.16);
+  --lg-clear-blur: 10px;
+  --lg-dim: rgb(0 0 0 / 0.35);                /* dimming layer under clear glass on bright media */
+
+  --lg-ease: cubic-bezier(0.34, 1.36, 0.64, 1); /* bouncy settle */
+  --lg-dur: 380ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lg-accent: rgb(0 145 255);
+    --lg-good: rgb(48 209 88); --lg-warn: rgb(255 146 48); --lg-bad: rgb(255 66 69);
+    --lg-bg: rgb(0 0 0);
+    --lg-surface: rgb(28 28 30);
+    --lg-ink: rgb(255 255 255 / 0.92);
+    --lg-ink-2: rgb(235 235 245 / 0.6);
+    --lg-separator: rgb(84 84 88 / 0.6);
+    --lg-glass-fill: rgb(40 40 44 / 0.52);
+    --lg-glass-rim: rgb(255 255 255 / 0.22);
+    --lg-glass-sheen: rgb(255 255 255 / 0.07);
+    --lg-glass-edge: rgb(255 255 255 / 0.08);
+    --lg-glass-shadow: 0 8px 28px rgb(0 0 0 / 0.45), 0 1px 2px rgb(0 0 0 / 0.4);
+    --lg-clear-fill: rgb(255 255 255 / 0.08);
+  }
+}
+
+/* ---- Recipes ---- */
+.lg-glass {                     /* regular glass: bars, menus, sheets, buttons */
+  background:
+    linear-gradient(180deg, var(--lg-glass-sheen) 0%, transparent 55%), /* soft key light from above */
+    var(--lg-glass-fill);
+  -webkit-backdrop-filter: blur(var(--lg-glass-blur)) saturate(var(--lg-glass-sat));
+  backdrop-filter: blur(var(--lg-glass-blur)) saturate(var(--lg-glass-sat));
+  border: 1px solid var(--lg-glass-edge);
+  box-shadow: inset 0 1px 0 var(--lg-glass-rim),       /* key light catching the top edge */
+              inset 0 -1px 0 rgb(255 255 255 / 0.06), /* faint bounce light at the bottom */
+              var(--lg-glass-shadow);
+  border-radius: var(--lg-r-pill);
+  color: var(--lg-ink);
+}
+/* Glass follows the content beneath it, not the app theme.
+   Put .lg-on-light on glass that sits over bright content (photos, light covers),
+   .lg-on-dark over dark content. Without either, glass follows the colour scheme. */
+.lg-on-light { --lg-glass-fill: rgb(255 255 255 / 0.58); --lg-glass-rim: rgb(255 255 255 / 0.75);
+  --lg-glass-sheen: rgb(255 255 255 / 0.28); --lg-glass-edge: rgb(0 0 0 / 0.08);
+  --lg-ink: rgb(0 0 0 / 0.88); --lg-ink-2: rgb(60 60 67 / 0.62);
+  --lg-glass-shadow: 0 8px 24px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.08); }
+.lg-on-dark { --lg-glass-fill: rgb(40 40 44 / 0.52); --lg-glass-rim: rgb(255 255 255 / 0.22);
+  --lg-glass-sheen: rgb(255 255 255 / 0.07); --lg-glass-edge: rgb(255 255 255 / 0.08);
+  --lg-ink: rgb(255 255 255 / 0.92); --lg-ink-2: rgb(235 235 245 / 0.6);
+  --lg-glass-shadow: 0 8px 28px rgb(0 0 0 / 0.45), 0 1px 2px rgb(0 0 0 / 0.4); }
+
+.lg-glass--clear {              /* clear glass: small controls over photos/video */
+  background: var(--lg-clear-fill);
+  -webkit-backdrop-filter: blur(var(--lg-clear-blur)) saturate(160%);
+  backdrop-filter: blur(var(--lg-clear-blur)) saturate(160%);
+  color: #fff;
+}
+.lg-glass--panel { border-radius: var(--lg-r-xl); }  /* sheets, sidebars, popovers */
+.lg-prominent {                 /* tinted glass: ONE primary action per view */
+  background: var(--lg-accent);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 18px color-mix(in srgb, var(--lg-accent) 35%, transparent);
+  border-radius: var(--lg-r-pill);
+}
+.lg-btn {
+  min-height: var(--lg-target); min-width: var(--lg-target);
+  padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: 600 15px/1 var(--lg-font); cursor: pointer;
+  transition: transform var(--lg-dur) var(--lg-ease), filter 200ms;
+}
+.lg-btn:active { transform: scale(0.96); filter: brightness(1.06); }
+.lg-btn--icon { padding: 0; width: var(--lg-target); }
+.lg-dim { position: absolute; inset: 0; background: var(--lg-dim); pointer-events: none; }
+
+/* Scroll edge effect: fade content under a floating bar instead of a solid strip */
+.lg-edge-top { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 72px); mask-image: linear-gradient(to bottom, transparent 0, #000 72px); }
+
+/* ---- Accessibility fallbacks ---- */
+@media (prefers-reduced-transparency: reduce) {
+  .lg-glass, .lg-glass--clear { background: var(--lg-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .lg-glass { background: var(--lg-surface); border: 1.5px solid var(--lg-ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-btn { transition: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lg-glass { background: var(--lg-surface); }
+  .lg-glass--clear { background: rgb(0 0 0 / 0.55); }
+}

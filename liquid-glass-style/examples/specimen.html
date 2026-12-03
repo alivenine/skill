@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Liquid Glass specimen</title>
+<link rel="stylesheet" href="../liquid-glass.css">
+<style>
+  body { margin:0; font-family: var(--lg-font); background: var(--lg-bg); color: var(--lg-ink); display:flex; gap:32px; padding:32px; align-items:flex-start; }
+  .phone { position:relative; width:390px; height:780px; border-radius:48px; overflow:hidden; background:var(--lg-bg); box-shadow:0 0 0 10px #111, 0 30px 60px rgb(0 0 0/.25); }
+  .scroll { position:absolute; inset:0; overflow:hidden; }
+  .hero { position:relative; height:330px; background:
+      radial-gradient(60% 70% at 20% 30%, #ff9a3c 0, transparent 60%),
+      radial-gradient(55% 60% at 80% 20%, #ff3c78 0, transparent 60%),
+      radial-gradient(70% 70% at 60% 90%, #2a7bff 0, transparent 65%),
+      linear-gradient(160deg,#ffd36b,#6b3cff); }
+  .hero .ctl { position:absolute; bottom:16px; display:flex; gap:10px; left:16px; }
+  .list { background:var(--lg-surface); margin:16px; border-radius:var(--lg-r-lg); }
+  .row { display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid var(--lg-separator); font-size:17px; }
+  .row:last-child{border-bottom:0}
+  .row small{color:var(--lg-ink-2); font-size:15px}
+  h1 { font-size:34px; font-weight:700; margin:20px 20px 4px; letter-spacing:-.4px }
+  .sub { margin:0 20px; color:var(--lg-ink-2); font-size:15px }
+  .topbar { position:absolute; top:54px; left:16px; right:16px; display:flex; justify-content:space-between; }
+  .group { display:flex; }
+  .group .lg-btn { background:none; border:0; box-shadow:none; }
+  .tabbar { position:absolute; bottom:24px; left:16px; right:16px; display:flex; gap:10px; }
+  .tabs { flex:1; display:flex; justify-content:space-around; align-items:center; height:62px; }
+  .tab { display:flex; flex-direction:column; align-items:center; font-size:10px; font-weight:600; gap:3px; color:var(--lg-ink-2) }
+  .tab.on { color:var(--lg-accent) }
+  .tab svg, .lg-btn svg { width:22px; height:22px; }
+  .search { width:62px; height:62px; padding:0 }
+  /* Report cover */
+  .cover { position:relative; width:420px; height:594px; overflow:hidden; border-radius:4px; box-shadow:0 20px 50px rgb(0 0 0/.2);
+    background: radial-gradient(70% 60% at 25% 25%, #7fd3ff 0, transparent 60%), radial-gradient(60% 60% at 85% 70%, #b49bff 0, transparent 60%), linear-gradient(150deg,#e9f3ff,#d9d2ff); }
+  .cover .panel { position:absolute; left:28px; right:28px; bottom:28px; padding:24px; }
+  .cover .kicker { font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--lg-ink-2) }
+  .cover h2 { font-size:30px; line-height:1.1; margin:8px 0 10px; font-weight:700 }
+  .cover p { margin:0; font-size:13px; color:var(--lg-ink-2) }
+  .chip { position:absolute; top:28px; left:28px; padding:8px 14px; font-size:12px; font-weight:600 }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z" fill="currentColor"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2" fill="currentColor"/><rect x="13" y="4" width="7" height="7" rx="2" fill="currentColor"/><rect x="4" y="13" width="7" height="7" rx="2" fill="currentColor"/><rect x="13" y="13" width="7" height="7" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 20c1-4 4.5-6 8-6s7 2 8 6z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<div class="phone">
+  <div class="scroll">
+    <div class="hero">
+      <div class="lg-dim" style="background:linear-gradient(to top, rgb(0 0 0/.35), transparent 55%)"></div>
+      <div class="ctl">
+        <button class="lg-glass lg-glass--clear lg-btn"><svg><use href="#i-play"/></svg>Play</button>
+        <button class="lg-glass lg-glass--clear lg-btn lg-btn--icon"><svg><use href="#i-heart"/></svg></button>
+      </div>
+    </div>
+    <h1>Collection</h1>
+    <p class="sub">Content stays flat. Controls float on glass.</p>
+    <div class="list">
+      <div class="row">Morning walk <small>Park · 12</small></div>
+      <div class="row">Studio visit <small>Art · 8</small></div>
+      <div class="row">Coffee spots <small>Food · 21</small></div>
+      <div class="row">Weekend trips <small>Travel · 5</small></div>
+    </div>
+  </div>
+  <div class="topbar">
+    <button class="lg-glass lg-on-light lg-btn lg-btn--icon"><svg><use href="#i-back"/></svg></button>
+    <div style="display:flex; gap:10px">
+      <div class="lg-glass lg-on-light group"><button class="lg-btn lg-btn--icon" style="color:inherit"><svg><use href="#i-plus"/></svg></button><button class="lg-btn lg-btn--icon" style="color:inherit"><svg><use href="#i-more"/></svg></button></div>
+      <button class="lg-prominent lg-btn lg-btn--icon"><svg><use href="#i-check"/></svg></button>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="lg-glass tabs">
+      <div class="tab on"><svg><use href="#i-home"/></svg>Home</div>
+      <div class="tab"><svg><use href="#i-grid"/></svg>Library</div>
+      <div class="tab"><svg><use href="#i-user"/></svg>Profile</div>
+    </div>
+    <button class="lg-glass lg-btn search"><svg><use href="#i-search"/></svg></button>
+  </div>
+</div>
+
+<div class="cover">
+  <div class="lg-glass lg-on-light chip">Annual report · 2026</div>
+  <div class="lg-glass lg-on-light lg-glass--panel panel">
+    <div class="kicker">December 2026</div>
+    <h2>A year of field research</h2>
+    <p>Findings, methods and next steps</p>
+  </div>
+</div>
+</body></html>

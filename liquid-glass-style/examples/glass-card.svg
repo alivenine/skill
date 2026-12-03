@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <!-- 1. The background artwork, defined once so the glass can re-use (and blur) it -->
+    <g id="art">
+      <rect width="800" height="500" fill="#eef1ff"/>
+      <circle cx="210" cy="170" r="190" fill="#62c3ff"/>
+      <circle cx="610" cy="360" r="210" fill="#a78bff"/>
+      <circle cx="520" cy="90" r="120" fill="#ff9ec4"/>
+    </g>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="frost" x="0" y="0" width="100%" height="100%"><feGaussianBlur stdDeviation="16"/><feColorMatrix type="saturate" values="1.6"/></filter>
+    <clipPath id="panel"><rect x="120" y="150" width="560" height="220" rx="28"/></clipPath>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1b1446" flood-opacity=".18"/></filter>
+  </defs>
+
+  <!-- Background: soft ambient colour fields -->
+  <g filter="url(#soft)"><use href="#art"/></g>
+
+  <!-- 2. Shadow, then the frosted copy of the background clipped to the panel -->
+  <rect x="120" y="150" width="560" height="220" rx="28" fill="#fff" fill-opacity=".01" filter="url(#shadow)"/>
+  <g clip-path="url(#panel)"><g filter="url(#frost)"><g filter="url(#soft)"><use href="#art"/></g></g></g>
+  <!-- 3. Fill, top-down sheen, rim light -->
+  <rect x="120" y="150" width="560" height="220" rx="28" fill="#fff" fill-opacity=".52"/>
+  <rect x="120" y="150" width="560" height="220" rx="28" fill="url(#sheen)"/>
+  <rect x="120.75" y="150.75" width="558.5" height="218.5" rx="27.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+
+  <!-- 4. Content on the glass: dark, bold, high contrast -->
+  <text x="152" y="200" font-size="13" font-weight="600" letter-spacing="1.5" fill="#3c3c43" fill-opacity=".7">KEY NUMBER</text>
+  <text x="152" y="258" font-size="44" font-weight="700" fill="#000" fill-opacity=".88">3× faster</text>
+  <text x="152" y="296" font-size="17" fill="#3c3c43" fill-opacity=".75">than last year, across every region</text>
+  <rect x="152" y="318" width="96" height="30" rx="15" fill="#0088ff"/>
+  <text x="200" y="338" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Read more</text>
+</svg>

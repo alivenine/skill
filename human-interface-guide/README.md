@@ -10,8 +10,9 @@ Distilled in Dec 2026 from 38 HIG pages (design principles, foundations, pattern
 - Foundations with real numbers: layout and spacing, a type scale for screen and print, colour and contrast (4.5:1 / 3:1 / 7:1), icons, motion, writing, charts, interaction patterns, accessibility
 - A nine-step approach to any design task
 - Playbooks for each medium and a review checklist
+- **Project mode:** inside a project, it asks once whether to add (1) a short design note to `AGENTS.md` / `CLAUDE.md`, so other agents follow the guide, and (2) a consistency kit: `DESIGN.md` with tokens, a component inventory, a word list, a decisions log and a consistency check with ready-to-run commands. Tested with separate agents: a fresh agent with no skill picked up the note and kept to the tokens and components.
 
-Pairs with [liquid-glass-style](../liquid-glass-style/): this skill is the thinking, that one is a visual look built on it.
+Works on its own and with any visual style. Optional companion: [liquid-glass-style](../liquid-glass-style/), if you want the Liquid Glass look on top.
 
 ## Install
 - **Claude.ai / Claude app:** zip this folder and upload it under Settings → Capabilities → Skills.

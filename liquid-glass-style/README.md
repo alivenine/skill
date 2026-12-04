@@ -29,7 +29,7 @@ Both recipes were checked by rendering: the CSS in Chrome (light and dark), the 
 - **Claude.ai / Claude app:** zip this folder and upload it under Settings → Capabilities → Skills.
 - **Claude Code:** copy this folder to `~/.claude/skills/liquid-glass-style/`.
 
-Then ask for something "in Liquid Glass style". Works best together with [human-interface-guide](../human-interface-guide/).
+Then ask for something "in Liquid Glass style". Works on its own. Optional companion: [human-interface-guide](../human-interface-guide/), for broader usability rules.
 
 ## Credit
 Inspired by Apple's Liquid Glass ([HIG: Materials](https://developer.apple.com/design/human-interface-guidelines/materials)) and Conor's [Liquid Glass SwiftUI reference](https://conor.fyi/writing/liquid-glass-reference). The CSS and SVG values are original approximations, not Apple specifications. Not affiliated with or endorsed by Apple.

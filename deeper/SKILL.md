@@ -25,13 +25,15 @@ This is the prompt the skill puts into practice:
    - **the constraints**: time, budget, equipment, skill level;
    - **how they will judge success** (this shapes question 4).
 
-   If one or more of these is unclear and a wrong guess would send the work in a different direction, ask **2–6 short questions** before going further, then wait for the answers. Use the AskUserQuestion tool when it is available, giving 2–4 likely options per question so answering is quick (the user can always type their own). Otherwise ask them as a numbered list in one message.
+   If one or more of these is unclear and a wrong guess would send the work in a different direction, ask **2–4 short questions** in a single round before going further, then wait for the answers. Use the AskUserQuestion tool when it is available, giving 2–4 likely options per question so answering is quick (the user can always type their own). Otherwise ask them as a numbered list in one message.
+
+   Four is enough. Combine related points into one question (e.g. "what stage are you at, and what material do you already have?", or "budget, headcount and any constraints?"). If more than four things seem unclear, ask the four whose answers would change the direction most, and for the rest take a sensible default and state it in one line in the deeper version so the user can correct it.
 
    Good clarifying questions:
    - Each one would change the direction of the deeper version. Skip questions whose answer wouldn't change anything.
    - They are specific to this task, not a generic intake form.
    - They don't ask for what the conversation, attached files or known context already answer.
-   - Ask fewer when fewer are needed. Two good questions beat six padded ones.
+   - Ask fewer when fewer are needed. Two good questions beat four padded ones.
 
    If the request is already clear, skip this step and say nothing about it. If the user can't be asked (an unattended or scheduled run), state the reading you took in one line at the top and continue.
 
@@ -111,7 +113,7 @@ The same article describes two other kinds of ambition. Mention them in one line
 
 ## Pitfalls to avoid
 
-- Deepening a vague request on a guess instead of asking 2–6 clarifying questions first.
+- Deepening a vague request on a guess instead of asking 2–4 clarifying questions first.
 - Asking clarifying questions when the request is already clear, or asking ones that wouldn't change the direction.
 - Making the task bigger (more sections, more features) instead of deeper.
 - Generic answers ("use best practices", "consult an expert") — name the practice and the expert.

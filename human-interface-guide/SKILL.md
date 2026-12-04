@@ -10,6 +10,7 @@ Apple's Human Interface Guidelines (HIG), translated from Apple platforms into r
 Use it in two ways:
 - **When making something:** follow sections 1-4, then the playbook for the medium (section 5).
 - **When reviewing something:** run the checklist (section 6) and report problems by severity, most serious first.
+- **When a UI feels busy or wordy, or before finishing any screen:** run the declutter review (section 8). It measures the text and the controls, mocks up a cleaner version, and asks before changing anything.
 - **When working inside a project that will continue** (a repo, a website, an app, a document or slide set): check section 7 once. It asks the user whether to add a design note for other agents and a consistency kit, so the guide outlives this session.
 
 **Style-neutral and self-contained.** This guide makes any look usable and humane, whether flat, glass, editorial or brand-led. It needs no other skill. If the project also uses a visual style skill (for example `liquid-glass-style`), apply this guide underneath it. The style decides how things look, and this guide decides how they work and read.
@@ -194,6 +195,7 @@ Feedback and forgiveness
 
 Language
 - [ ] Verbs on buttons, the most important words first, no blame, no jargon, consistent capitalisation
+- [ ] No string over its word budget, no instruction that states the obvious, no more than about 5 visible actions per bar (section 8)
 
 Craft
 - [ ] Aligned to a grid, consistent spacing, nothing clipped or truncated at extremes
@@ -241,6 +243,8 @@ Full guide: the `human-interface-guide` skill. Project specifics: `DESIGN.md`.
    for example Playwright screenshots), then run the "Consistency check" section of `DESIGN.md`.
    Report anything you could not check.
 9. **Unsure?** Follow the existing pattern in the project. If none fits, ask instead of inventing one.
+10. **Less text, fewer buttons.** Buttons 1-3 words, tabs 1 word, no instructions that state the obvious.
+    Keep the primary action and the 2-3 most used actions visible; put the rest in a More (…) menu.
 ```
 
 If the person chose **the note only**, there is no `DESIGN.md`: drop the "Project specifics" line and the `DESIGN.md` references in rules 4, 5 and 8, and point rule 3 at the project's existing theme or styles if it has them. Adjust the paths and the rules to the project (for example, add "one Liquid Glass layer only" when the project also uses `liquid-glass-style`, or the report template's style names for a document project).
@@ -319,6 +323,145 @@ The check must live in `DESIGN.md` itself, filled in with real commands for the 
 4. **Words:** grep for every "avoid" term in the Words list, and list the button labels to check verbs and capitalisation:
    `grep -rnoiE "log in|remove account" src/` · `grep -rhoE '<button[^>]*>[^<]+' src/ | sed 's/<button[^>]*>//' | sort | uniq -c`
 5. **Fix** the findings, or record a justified exception in Decisions. Report what you could not check.
+
+## 8. Declutter review: less text, fewer visible buttons (ask first)
+
+Clean, simple and human-friendly usually means **fewer words and fewer visible controls**, not smaller ones. Run this review when a screen feels busy, when someone asks for a cleaner UI, and before finishing any screen you built. It never changes the product without a yes.
+
+### 8.1 Measure the text
+Collect every visible string (labels, buttons, headings, helper text, messages) and compare it with these word budgets. The tab and toolbar-title limits are from the HIG; the rest are this guide's working limits.
+
+| Element | Budget | Notes |
+| --- | --- | --- |
+| Button, menu item | 1-3 words | starts with a verb ("Add sample", "Export") |
+| Tab label | 1 word | HIG |
+| Toolbar / page title | under 15 characters | HIG; never the app name |
+| Form label | 1-4 words | the noun only ("Email"), with an example hint if needed |
+| Table column header | 1-2 words | "Name", "Added"; an actions column needs no header |
+| Heading | up to 8 words | says what is here, no "Welcome to…" |
+| Helper, empty state, error | 1 sentence, about 20 words | says what to do next |
+| Alert title | up to 2 lines | HIG |
+
+Then cut by these rules:
+- **Delete instructions that state the obvious:** "Click the button below to…", "This page shows…", "You can…". The layout already says it.
+- **Delete filler:** "please", "successfully", "simply", "click here", "Welcome to", exclamation marks, the app or page name repeated in the body.
+- **Don't say the same thing twice:** a heading and a paragraph that repeat each other become one heading. A column header like "Actions you can take" becomes nothing, or "Actions".
+- **Nouns for labels, verbs for buttons,** with the object only when it isn't obvious ("Delete", not "Delete this sample" when it sits on the row).
+- **Move help, don't delete it:** detail that some people need moves behind an info button, a "Learn more" link, a disclosure, or a tooltip. Information needed to avoid a mistake (a price, a deadline, an irreversible effect) stays visible.
+- **Numbers and icons over words** where they are unambiguous ("12 samples", a trash symbol with an accessible label), but keep a text label where a symbol alone could be misread.
+- Keep the words people need: errors, safety warnings, legal or consent text, and anything whose meaning would change if shortened.
+- **Budgets are ceilings, not targets.** Don't compress past meaning. A short status line that saves people a worry ("Changes save automatically") is worth its words. When cutting a sentence, ask what the reader would lose, and keep that part in 2-5 words.
+
+### 8.2 Group or hide controls (within the HIG)
+Count the actions visible in each bar, header or row. More than about 5 in one bar, or more than 2 on every list row, usually means grouping will help.
+
+**Always keep visible:** the one primary action; the 2-3 most frequent actions; navigation (Back, Close); search when it is central; every tab (the HIG says never hide or disable tabs); status people must see; and the action a screen exists for (Delete on a delete screen).
+
+**Rare but real actions** (import, print, settings) may go in a menu, as long as they are easy to find there and named the way people would look for them. Judge by how often the people using this screen need the action, not by how important it sounds. If you don't know, keep it visible and ask.
+
+**Group or hide the rest, using standard patterns:**
+
+| Situation | Pattern | HIG notes |
+| --- | --- | --- |
+| Infrequent actions (print, settings, export variants) | **More (…) menu** at the trailing end of the toolbar | Standard More symbol, labelled "More" for screen readers |
+| Variants of one action (Export to Excel / PDF; Import CSV / Excel) | **One menu button** ("Export ▾") | Verb-led items, title case, one submenu level of about 5 items at most |
+| Sort and filter controls | **One "Sort & Filter" menu**, with checkmarks for the current choice | Toggled items show a checkmark |
+| Mutually exclusive views | **Segmented control** | 2-5 segments |
+| Per-row actions | **Row menu (…)**, context menu or swipe actions, with the primary row action (open or edit) on the row itself | Swipe and context menus always need a visible alternative, such as a row menu |
+| Advanced or rarely changed options | **Disclosure** ("Advanced"), a medium-height sheet, or the settings screen | Progressive disclosure |
+| Bulk or dangerous actions (Delete all) | Inside a menu or a selection mode, **in red, with confirmation** and Cancel | Never the primary button |
+
+Toolbars keep at most about three groups (leading: navigation and title; centre: tools; trailing: search, More, one primary action). On macOS, every toolbar action must also exist in the menu bar. Hidden actions must stay reachable by keyboard and screen reader.
+
+### 8.3 Mock up the cleaner version
+Before touching the product, make a **quick before/after mockup** and show it:
+- **Web or app:** copy the screen into a standalone HTML file with the revised text and grouping (static is fine), render both versions side by side with a headless browser, and show the image. Keep the same layout, tokens and content, so the person compares only the text and controls.
+- **Slides, reports, posters, infographics:** a revised version of the page or slide (an image or a copy of the file) next to the original.
+- **Compare closed states side by side,** both versions at the same width with all menus closed, so the person sees the real resting screen. Then add one small shot per new menu, drawn open, below the comparison. Don't draw menus open in the main comparison: they cover content and make it unfair.
+- Add a short table: **before → after** for each string, with the word counts, plus the total visible words before and after and the number of visible actions per bar before and after.
+- Add a **where-it-went list:** every original action and its new place (visible, which menu, or merged). Nothing may disappear. On the web, the tool's `actions_total` and `actions_in_closed_menus` help check this. The total often goes *up*, because menu buttons are added, so check by name, not by count.
+
+### 8.4 Ask, then apply
+Ask once, with one question, for example *"Here's a cleaner version: 180 → 60 visible words and 11 → 4 header buttons. Do you want me to apply it?"* with the options **Text and grouping (recommended)** / **Text only** / **Grouping only** / **Not now**. Apply only what they choose, keep all functions reachable, and re-run the measurement afterwards. If the project has a `DESIGN.md` (section 7), record the new word budgets or terms there.
+
+### 8.5 Measuring tool for web pages
+Python with Playwright and Chrome. It prints the visible words, the strings over budget and the actions in each region.
+
+```python
+"""UI text and control audit for a web page.
+Usage: python3 ui_text_audit.py <url-or-html-file> [width]
+Prints visible UI text with word counts, flags strings over budget, checks the page
+title, counts visible actions per region and the actions inside closed menus, so you can
+spot clutter and prove that a cleaner version still reaches every function."""
+import sys, json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+target = sys.argv[1]
+width = int(sys.argv[2]) if len(sys.argv) > 2 else 1280
+url = target if "://" in target else Path(target).resolve().as_uri()
+
+JS = r"""
+() => {
+  const vis = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+  const txt = el => (el.innerText || el.value || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim();
+  const kind = el => {
+    const t = el.tagName.toLowerCase(), role = el.getAttribute('role') || '';
+    if (t === 'button' || t === 'summary' || role === 'button' || role === 'menuitem' || (t === 'input' && ['button','submit'].includes(el.type))) return 'button';
+    if (t === 'a') return 'link';
+    if (/^h[1-6]$/.test(t)) return 'heading';
+    if (t === 'th') return 'column';
+    if (t === 'label' || t === 'legend') return 'label';
+    if (role === 'tab') return 'tab';
+    return 'text';
+  };
+  const out = [];
+  const sel = 'button,summary,[role=button],[role=menuitem],input[type=button],input[type=submit],a,h1,h2,h3,h4,h5,h6,label,legend,[role=tab],p,li,small,span,td,th,figcaption';
+  const words = s => (s.match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu) || []).length;  // symbols like ▾ … × are not words
+  const hidden = [];
+  for (const el of document.querySelectorAll(sel)) {
+    const k = kind(el);
+    if (!vis(el)) { if (k === 'button' || k === 'link') { const h = txt(el) || el.textContent.trim(); if (h) hidden.push(h); } continue; }
+    // skip wrapper text that just repeats a child we already capture
+    if (k === 'text' && el.querySelector(sel)) continue;
+    const s = txt(el); if (!s) continue;
+    const region = el.closest('header,nav,footer,aside,main,section,form,dialog,[role=toolbar]');
+    out.push({kind: k, text: s, words: words(s),
+              region: region ? (region.id || region.className || region.tagName).toString().slice(0, 40) : 'body'});
+  }
+  const h1 = document.querySelector('h1');
+  return {items: out, hidden, title: h1 ? txt(h1) : document.title};
+}
+"""
+
+LIMITS = {"button": 3, "link": 4, "tab": 1, "label": 4, "column": 2, "heading": 8, "text": 20}
+
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+    pg = b.new_page(viewport={"width": width, "height": 900})
+    pg.goto(url); pg.wait_for_timeout(300)
+    res = pg.evaluate(JS)
+    items, hidden, title = res["items"], res["hidden"], res["title"]
+    b.close()
+
+total = sum(i["words"] for i in items)
+flags = [i for i in items if i["words"] > LIMITS[i["kind"]]]
+actions = {}
+for i in items:
+    if i["kind"] in ("button", "link"):
+        actions.setdefault(i["region"], []).append(i["text"])
+print(json.dumps({
+    "visible_words": total,
+    "page_title": {"text": title, "chars": len(title), "over_15_chars": len(title) >= 15},
+    "strings": len(items),
+    "too_long": [{"kind": i["kind"], "words": i["words"], "limit": LIMITS[i["kind"]], "text": i["text"][:120]} for i in flags],
+    "actions_per_region": {r: {"count": len(a), "labels": a} for r, a in actions.items()},
+    "actions_in_closed_menus": {"count": len(hidden), "labels": hidden},
+    "actions_total": sum(len(a) for a in actions.values()) + len(hidden),
+}, indent=1, ensure_ascii=False))
+```
+Run it with `python3 ui_text_audit.py <url-or-file> [width]`, before and after. It counts words (symbols such as ▾ … × are not words), flags strings over budget, checks the page title against 15 characters, counts visible actions per region and lists the actions inside closed menus (`summary`, `role=menuitem`, hidden buttons). Content regions (articles, documentation) are allowed to be long: judge only the interface text around them. Judge the output, don't obey it blindly: a flagged string may be fine, and an unflagged one may still repeat the heading.
 
 ## Sources
 Apple Human Interface Guidelines (developer.apple.com/design/human-interface-guidelines), pages read Dec 2026: Design principles (June 2026), Accessibility, Color, Dark Mode, Typography, Layout, Materials, Motion, Writing, Icons, SF Symbols, Images, Branding, Inclusion, Privacy, Right to left, Charting data, Charts, Feedback, Onboarding, Loading, Launching, Modality, Notifications, Entering data, Searching, Settings, Undo and redo, File management, Scroll views, Buttons, Toolbars, Tab bars, Sidebars, Menus, Alerts, Sheets, Progress indicators. Print and web values (pt/px conversions, report margins, Thai spacing) are adaptations, not Apple rules.

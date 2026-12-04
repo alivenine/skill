@@ -5,7 +5,7 @@ description: Apply the Liquid Glass look (floating glass controls, borrowed colo
 
 # Liquid Glass style (universal)
 
-A visual style based on Apple's Liquid Glass (iOS 26 / macOS Tahoe, 2025-26), adapted for any product: websites, web apps, software, slides, posters, infographics, report covers and dashboards. The thinking behind it (hierarchy, accessibility, writing) lives in the `human-interface-guide` skill. Use both together.
+A visual style based on Apple's Liquid Glass (iOS 26 / macOS Tahoe, 2025-26), adapted for any product: websites, web apps, software, slides, posters, infographics, report covers and dashboards. **Self-contained:** everything needed for the look and for legible, accessible glass is in this skill. For broader usability rules (layout, writing, forms, charts), the separate `human-interface-guide` skill is an optional companion, not a requirement.
 
 **North star: content is the hero, and controls float above it on a thin layer of light-bending glass.** The glass has no colour of its own. It borrows colour from what lies behind it, catches a soft light from above, and moves fluidly between states.
 
@@ -274,12 +274,21 @@ Use the real material: `.glassEffect()` (regular), `.glassEffect(.clear)`, `.but
 | Report / document | Cover title panel and kicker chip, section-opener pages | Body pages, tables, figures (keep them flat and printable) |
 | Dashboard | Filter bar, top navigation, detail popovers | KPI tiles and charts (use flat surfaces) |
 
+### Common calls
+- **Which action gets the tint?** The single action the view exists for (on a landing page, the hero's main call to action). Secondary calls to action, such as one in the nav, stay neutral glass or a plain link.
+- **Cards are content.** Product, article and feature cards use a flat surface (or a standard frosted material), not Liquid Glass, even when they sit on a colourful page.
+- **Phone-width navigation:** collapse the nav to one capsule with the logo and a menu button. The menu opens as a glass sheet or popover. On app-like sites, move the main sections to a floating bottom tab bar.
+- **Background brightness:** glass reads best over a background that is clearly light or clearly dark. Mid-tone, murky backgrounds (dark brown, khaki) make any glass look muddy. Brighten or deepen the colour fields, and pair them with `.lg-on-light` or `.lg-on-dark`.
+- **Warm or dark ambient backgrounds** are fine. Use the same rule: a few soft, saturated fields on a deep base, with dark glass on top.
+- **Secondary text on tinted or coloured glass:** if the 60% secondary ink fails 4.5:1, raise it to 75-80% rather than adding a new colour.
+- **Contrast targets:** 4.5:1 for normal text and 3:1 for large text (24 px and up, or 19 px bold and up), measured at the worst point under the glass.
+
 ## 10. Accessibility and fallbacks (required)
 
 - **Reduced transparency** → opaque surface, same shape. **Increased contrast** → opaque surface plus a 1.5 px border in the text colour. **Reduced motion** → no scale or spring. All three are in the CSS.
 - **No backdrop-filter support** → opaque fallback (in the CSS).
 - Text contrast is at least 4.5:1 over the worst point beneath the glass. If it fails, switch clear → regular, add the 35% dim layer, or move the panel.
-- The minimum target size and the meanings of colours follow the `human-interface-guide` skill.
+- Targets are at least 44 px (section 6). The accent colour means "interactive or primary" only, and green, orange and red mean status only. Never use colour as the only signal: pair it with an icon or a label.
 - Performance: limit the number of glass elements on screen, avoid animating blur, and test on an older phone.
 
 ## 11. Do / don't

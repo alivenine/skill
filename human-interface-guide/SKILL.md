@@ -10,8 +10,9 @@ Apple's Human Interface Guidelines (HIG), translated from Apple platforms into r
 Use it in two ways:
 - **When making something:** follow sections 1-4, then the playbook for the medium (section 5).
 - **When reviewing something:** run the checklist (section 6) and report problems by severity, most serious first.
+- **When working inside a project that will continue** (a repo, a website, an app, a document or slide set): check section 7 once. It asks the user whether to add a design note for other agents and a consistency kit, so the guide outlives this session.
 
-For the visual style (glass, light, colour), pair this with the `liquid-glass-style` skill. This guide is the thinking. That skill is one look built on top of it.
+**Style-neutral and self-contained.** This guide makes any look usable and humane, whether flat, glass, editorial or brand-led. It needs no other skill. If the project also uses a visual style skill (for example `liquid-glass-style`), apply this guide underneath it. The style decides how things look, and this guide decides how they work and read.
 
 ---
 
@@ -71,7 +72,7 @@ Each principle comes with what it means for any medium and a question to test it
 
 - **Minimum readable sizes:** iOS 11 pt, macOS 10 pt, visionOS and watchOS 12 pt, TV 23 pt, web 12 px, print 8 pt (captions only).
 - **Line height:** about 1.3x for body, tighter (1.1-1.2x) for headings. Never tighten three or more lines in a row.
-- **Big text must still work:** support text enlarged to at least 200%. Let rows grow, stack side-by-side items, and avoid truncation.
+- **Big text must still work:** support text enlarged to at least 200%. Let rows grow, stack side-by-side items, and avoid truncation. On the web, set type sizes (and the spacing around text) in `rem`, not `px`, so browser text settings scale them.
 - **Non-Latin scripts:** the HIG sets Arabic and Hebrew about 2 pt larger than Latin text of the same role. The same treatment suits Thai (an adaptation, not Apple's rule): set it slightly larger and give it looser line spacing (1.5x or more) for its marks above and below the line.
 
 ### 3.3 Colour
@@ -120,7 +121,7 @@ Each principle comes with what it means for any medium and a question to test it
 ### 3.8 Interaction patterns
 - **Buttons:** hit area at least 44 x 44 pt (28 pt minimum on desktop, 60 pt for gaze or TV), and always a visible pressed state. One primary per view. Never make a destructive action the primary one, because people press the primary button without reading.
 - **Menus:** verb-led labels, important items first, related items grouped with separators. One level of submenu at most, with about 5 items. An ellipsis (…) means more input is needed.
-- **Dialogs and alerts:** use them sparingly, only for critical, actionable information, and never at startup. The title says what happened (no "Error"). Up to three buttons with specific verbs ("Delete", not "OK"), and Cancel is never the default.
+- **Dialogs and alerts:** use them sparingly, only for critical, actionable information, and never at startup. The title says what happened (no "Error"). Up to three buttons with specific verbs ("Delete", not "OK"). Cancel is never the default (Return-key) button. For a destructive confirmation, it is fine, and safer, for initial keyboard focus to sit on Cancel.
 - **Sheets and modals:** for a short, self-contained task. Always an obvious way out, one at a time, and confirm before discarding changes.
 - **Forms:** fill in what is known, use pickers instead of typing, validate inline, show example hints (name@example.com), and enable Continue only when the required fields are complete. Never prefill passwords.
 - **Search:** in a prominent place, one search for all content, a clear scope, recent searches and suggestions, and history people can clear.
@@ -147,8 +148,10 @@ Each principle comes with what it means for any medium and a question to test it
 5. **Tokens:** set type scale, spacing, radii, a semantic colour palette (light and dark) and an icon set before drawing screens.
 6. **Draft, then cut:** remove anything that doesn't serve the purpose sentence.
 7. **States:** design empty, loading, error, success, long text and big text, not only the "happy" state.
-8. **Test like the real world:** smallest and largest sizes, dark mode, greyscale, 200% text, keyboard only, bright sunlight or a projector, printed on paper.
+8. **Test like the real world:** smallest and largest sizes, dark mode, greyscale, 200% text, keyboard only, bright sunlight or a projector, printed on paper. For web pages, a headless browser covers most of it: with Playwright, screenshot at 390 px and 1280 px wide, with `color_scheme="dark"`, with `html { filter: grayscale(1) }` injected and with `html { font-size: 200% }` injected, then look at each shot. Run axe-core (`@axe-core/playwright`) for contrast and labels, and press Tab through the page to check focus order. For documents and slides, export to PDF and look at each page in greyscale. Say which checks you could not run.
 9. **Review** with the checklist (section 6). Fix the most serious problems first.
+
+**When a request conflicts with a guideline,** the person's explicit request wins. Do it in the way that fits the guideline best, and mention the trade-off in one line. Example: the guide says to follow the system's light/dark setting, but the person asks for a dark-mode toggle. Build a three-way control (System / Light / Dark) with System as the default, and save the override.
 
 ## 5. Medium playbooks
 
@@ -195,6 +198,127 @@ Language
 Craft
 - [ ] Aligned to a grid, consistent spacing, nothing clipped or truncated at extremes
 - [ ] Tested in real conditions (device, projector, print)
+
+## 7. Bring the guide into the project (ask first)
+
+A guide only works if everyone who touches the project follows it, including other AI agents in later sessions who never saw this one. Two additions make that happen: a **design note for agents** and a **consistency kit**.
+
+### 7.1 When and how to ask
+- **When:** the first time this skill is used inside a project that will continue (it has a repo, a folder of files, a site, a template set), or when you notice elements drifting apart.
+- **First check what exists.** Look for `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `DESIGN.md`, a tokens or theme file (CSS variables, Tailwind config, a `theme.ts`), a component library, a Word or slide template. Build on what is there. Never create a second source of truth.
+- **Ask once, with one question** (a multiple-choice question tool if available, otherwise plain words). Example: *"Do you want me to add the Human Interface Guide to this project, so other agents and collaborators follow it and elements stay consistent?"* with the options:
+  1. **Both (recommended):** the agent design note and the consistency kit
+  2. **Agent design note only**
+  3. **Consistency kit only**
+  4. **Not now**
+- Say which files you would add or change, in one line, before they answer.
+- **Never write these files without a yes.** If the answer is "Not now", don't ask again in this session. If a note already exists, propose an update instead of a new file.
+- Unattended run (no one to ask): don't add the files. Mention in the final report that they would help.
+
+### 7.2 The agent design note
+Agents read `AGENTS.md` (most coding agents) and `CLAUDE.md` (Claude Code). Put the note in whichever the project already uses. If both exist, write it in one and point to it from the other. If neither exists, create `AGENTS.md` and a one-line `CLAUDE.md` that says "See AGENTS.md". For a non-code project (documents, slides, graphics), put it at the top of `DESIGN.md` or in a `README` in the shared folder.
+
+Keep it short (agents skim). Template:
+
+```markdown
+## Design and UI rules (Human Interface Guide)
+
+Every change that affects what people see or do must follow these rules.
+Full guide: the `human-interface-guide` skill. Project specifics: `DESIGN.md`.
+
+1. **Defer to content.** Content is the hero; controls and decoration step back.
+2. **One primary action per view**, in the accent colour. Destructive actions are never primary.
+3. **Use the tokens, never raw values.** Colours, type sizes, spacing, radii, shadows and motion
+   come from `<path to tokens>`. No hex codes, px sizes or font names typed directly in components.
+4. **Reuse before you create.** Check the component inventory in `DESIGN.md` first. A new
+   component, variant or token is added to `DESIGN.md` in the same change.
+5. **Same thing, same look, same name, same words.** Follow the terminology and capitalisation
+   lists in `DESIGN.md`. Buttons start with a verb.
+6. **Accessible by default:** text contrast 4.5:1 (3:1 for large or bold), targets 44 px minimum,
+   keyboard and screen reader support, colour never the only signal, works at 200% text and in dark mode.
+7. **Design every state:** empty, loading, error, success, long text.
+8. **Before finishing UI work:** render it and look at it (light, dark, narrow, wide, 200% text;
+   for example Playwright screenshots), then run the "Consistency check" section of `DESIGN.md`.
+   Report anything you could not check.
+9. **Unsure?** Follow the existing pattern in the project. If none fits, ask instead of inventing one.
+```
+
+If the person chose **the note only**, there is no `DESIGN.md`: drop the "Project specifics" line and the `DESIGN.md` references in rules 4, 5 and 8, and point rule 3 at the project's existing theme or styles if it has them. Adjust the paths and the rules to the project (for example, add "one Liquid Glass layer only" when the project also uses `liquid-glass-style`, or the report template's style names for a document project).
+
+### 7.3 The consistency kit
+One source of truth, which both people and agents read: `DESIGN.md` at the project root (or in the shared folder), plus tokens in the form the medium uses.
+
+**`DESIGN.md` template:**
+
+```markdown
+# Design system: <project name>
+
+**Purpose:** <one sentence: who it is for, what they need, the feeling>
+**Style:** <Human Interface Guide, plus the visual style if one is used> · **Last updated:** <date>
+
+## Tokens (source: <path to tokens file>)
+<!-- The rows below are a menu: define only the roles the project uses now, and add more when they are needed. -->
+
+| Group | Tokens |
+| --- | --- |
+| Colour roles | accent, text-primary, text-secondary, background, surface, separator, good, warning, critical (light + dark values in the tokens file) |
+| Type scale | display, title-1, title-2, title-3, headline, body, callout, footnote, caption |
+| Spacing | 4, 8, 12, 16, 24, 32, 48 |
+| Radii | 8, 12, 16, 22, 28, pill (nested corners concentric) |
+| Elevation | shadow-1, shadow-2 |
+| Motion | duration-fast 150 ms, duration 300 ms, ease-standard, ease-spring |
+
+## Components
+| Component | Variants | States | Notes / where used |
+| --- | --- | --- | --- |
+| Button | primary, secondary, destructive, icon | default, hover, pressed, focus, disabled, loading | one primary per view |
+| … | | | |
+
+## Patterns
+- Forms: labels above fields, inline validation, example hints
+- Errors: next to the problem, say how to fix it
+- Empty states: short message + one action
+- Loading: skeletons, then content
+
+## Words
+- Capitalisation: titles in <Title Case / Sentence case>, buttons in <…>
+- Terms (use → avoid): <keep the term the project already uses most; record each choice here, e.g. Sign in → Log in>
+
+## Decisions
+| Date | Decision | Why |
+| --- | --- | --- |
+
+## Consistency check (run before finishing any UI change)
+<!-- Copy the commands from the skill's "Consistency check" below, with this project's paths filled in. -->
+1. Raw values outside the tokens: `<grep command>`. Every hit becomes a token or a Decisions row.
+2. Near-duplicate components: `<class or component list command>`
+3. Same control, same place: screenshot the screens at one width and compare them.
+4. Words: `<grep for the "avoid" terms>` and `<list button labels>`
+5. Render and look: `<how to render this project>` in light, dark, narrow, wide, 200% text. If no browser is available, say so in the report.
+```
+
+The check must live in `DESIGN.md` itself, filled in with real commands for the project. An agent that never saw this skill only reads the project files.
+
+**Tokens in the medium's own form:** CSS custom properties or the Tailwind/theme config for web; the theme or style resources for apps; named paragraph and table styles in a Word template; the slide master and layouts for decks; a chart style (palette, fonts, axis rules) shared by every figure; colour and text styles in Figma or Illustrator. Everything references the tokens, never raw values.
+
+**Consistency rules:**
+- No raw values outside the tokens file. If a new value is truly needed, add a token and record why.
+- Reuse before create. Same job = same component. Two components that do the same job are merged.
+- One meaning per colour, one icon per meaning, one word per concept, and the same placement for the same control on every screen or page.
+- A one-off exception needs a line in Decisions, or it is a bug.
+- **When an existing component breaks the guide** (fails contrast, wrong role, raw values): don't copy it, and don't add a parallel one silently. If your change uses or touches that component and the fix is small, fix it at the source so every use improves ("touches" means your page reuses it or you edit its file). Otherwise add the corrected version, mark the old one "deprecated, replace with X" in the inventory, log it in Decisions, and tell the person. Clean up legacy code outside the task only when asked. List it as debt instead.
+
+**Consistency check** (run before finishing, and as a review step). Example commands assume a web project with sources in `src/` and tokens in `src/tokens.css`; adapt the paths.
+1. **Raw values outside the tokens:**
+   `grep -rnE "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|\b([3-9]|[1-9][0-9]+)(\.[0-9]+)?(px|rem|em|pt)\b|font-family: *[^v ]" src/ --exclude=tokens.css`
+   This covers colours, sizes above 2px (hairlines and focus offsets of 0-2px are fine), font names typed directly (not `var(...)`), and inline `style=` attributes in HTML or JSX. Review each hit: move it to a token, or justify it in Decisions. Documents and slides: text not using a named style, colours outside the palette.
+2. **Near-duplicate components:** list every class or component name and look for two that do one job:
+   `grep -rhoE 'class(Name)?="[^"]+"' src/ | tr ' "' '\n\n' | grep -vE '^(class|className)=?$|^$' | sort | uniq -c | sort -rn`
+   Look for pairs like `btn-primary` / `button-main`, or two card styles.
+3. **Same thing, same place:** screenshot each screen or page at the same width and compare them side by side. The same control sits in the same place with the same spacing and type roles.
+4. **Words:** grep for every "avoid" term in the Words list, and list the button labels to check verbs and capitalisation:
+   `grep -rnoiE "log in|remove account" src/` · `grep -rhoE '<button[^>]*>[^<]+' src/ | sed 's/<button[^>]*>//' | sort | uniq -c`
+5. **Fix** the findings, or record a justified exception in Decisions. Report what you could not check.
 
 ## Sources
 Apple Human Interface Guidelines (developer.apple.com/design/human-interface-guidelines), pages read Dec 2026: Design principles (June 2026), Accessibility, Color, Dark Mode, Typography, Layout, Materials, Motion, Writing, Icons, SF Symbols, Images, Branding, Inclusion, Privacy, Right to left, Charting data, Charts, Feedback, Onboarding, Loading, Launching, Modality, Notifications, Entering data, Searching, Settings, Undo and redo, File management, Scroll views, Buttons, Toolbars, Tab bars, Sidebars, Menus, Alerts, Sheets, Progress indicators. Print and web values (pt/px conversions, report margins, Thai spacing) are adaptations, not Apple rules.

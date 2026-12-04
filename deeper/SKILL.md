@@ -17,6 +17,24 @@ This is the prompt the skill puts into practice:
 
 ## Workflow
 
+0. **Clarify first if the request is vague.** The four questions only produce sharp answers when the goal is clear. A deeper version of the wrong task is wasted effort. Before starting, check whether you can tell:
+   - **the goal**: what the result is for and what "done" looks like;
+   - **the field and audience**: who the work is for and which profession's standard applies;
+   - **the scope**: which part of the problem the user means, when there are several plausible readings;
+   - **the material and access**: what data, files, tools or people the user actually has (this shapes question 2);
+   - **the constraints**: time, budget, equipment, skill level;
+   - **how they will judge success** (this shapes question 4).
+
+   If one or more of these is unclear and a wrong guess would send the work in a different direction, ask **2–6 short questions** before going further, then wait for the answers. Use the AskUserQuestion tool when it is available, giving 2–4 likely options per question so answering is quick (the user can always type their own). Otherwise ask them as a numbered list in one message.
+
+   Good clarifying questions:
+   - Each one would change the direction of the deeper version. Skip questions whose answer wouldn't change anything.
+   - They are specific to this task, not a generic intake form.
+   - They don't ask for what the conversation, attached files or known context already answer.
+   - Ask fewer when fewer are needed. Two good questions beat six padded ones.
+
+   If the request is already clear, skip this step and say nothing about it. If the user can't be asked (an unattended or scheduled run), state the reading you took in one line at the top and continue.
+
 1. **Identify the task and the field.** Restate the user's task in one line. Name the real profession(s) that do this work for a living (e.g. "site reliability engineer", "epidemiologist", "paintings conservator", "structural engineer"), not a vague "expert". If the job is better described by what it accomplishes than by its noun ("convince busy people about cause and effect", "decide under uncertainty"), say so, since that reveals which fields can help.
 
    **Lead with the diagnosis.** If thinking like a professional shows that the real problem is different from what was asked (e.g. "your recipe is fine; the gap is heat and batch size", "the bug report describes a symptom; the cause is probably a container restart"), say that in one or two sentences right after the Task line. It is usually the most valuable part of the answer.
@@ -93,6 +111,8 @@ The same article describes two other kinds of ambition. Mention them in one line
 
 ## Pitfalls to avoid
 
+- Deepening a vague request on a guess instead of asking 2–6 clarifying questions first.
+- Asking clarifying questions when the request is already clear, or asking ones that wouldn't change the direction.
 - Making the task bigger (more sections, more features) instead of deeper.
 - Generic answers ("use best practices", "consult an expert") — name the practice and the expert.
 - Role-play framing in the rewritten prompt.

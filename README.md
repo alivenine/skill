@@ -5,6 +5,7 @@ A collection of Claude skills. Each folder is one skill with its own `SKILL.md` 
 | Skill | What it does |
 |---|---|
 | [deeper](deeper/) | Turns a task or prompt into a deeper, expert-level version (expert moves, raw material, real methods, outside verification) and rewrites the prompt. Works for code, research and everyday tasks. |
+| [deeper-literature](deeper-literature/) | The same deeper rewrite, but every expert claim is backed by 5–20 checked sources (Scopus / Web of Science journals first), found in batches of 5. Offers an Excel evidence table and a short Thai summary. |
 | [human-interface-guide](human-interface-guide/) | The thinking behind Apple's Human Interface Guidelines as universal design rules for websites, apps, software, slides, graphics, infographics and reports, with a review checklist. |
 | [liquid-glass-style](liquid-glass-style/) | Apple's Liquid Glass look for any product, with tested CSS and SVG recipes, a lighting recipe, and accessibility fallbacks. |
 

@@ -13,6 +13,7 @@ Content is the hero. Controls float above it on a thin layer of glass that borro
 - The layer model: glass only on floating controls, never on content
 - Glass variants (regular, clear, prominent, off), colour, a lighting recipe for light and dark mode, shapes, type and motion
 - Recipes for CSS, SVG (print and PDF safe), design tools and SwiftUI
+- When to use [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) (React + WebGL2) for real refraction and morphing controls, and its limits
 - Where glass goes in each medium, accessibility fallbacks, and dos and don'ts
 
 ## Files

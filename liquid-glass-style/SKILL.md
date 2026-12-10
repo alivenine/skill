@@ -215,6 +215,7 @@ Notes:
 - Safari needs the `-webkit-` prefix (included). Firefox supports `backdrop-filter` since v103.
 - Keep the number of glass elements on screen small: each one costs GPU time.
 - In React with Tailwind, Base UI or Kumo, map these variables to theme tokens instead of copying classes. The values carry over.
+- If the project is React 19 + Tailwind v4 and the user wants real refraction or morphing controls, see 8.5 before hand-building motion.
 
 ### 8.2 SVG: infographics, posters, report covers, print (tested in Chrome and rsvg-convert)
 
@@ -260,6 +261,24 @@ In PowerPoint or Keynote without background blur, place a pre-blurred copy of th
 ### 8.4 Native Apple (SwiftUI)
 
 Use the real material: `.glassEffect()` (regular), `.glassEffect(.clear)`, `.buttonStyle(.glass)` / `.glassProminent`, `GlassEffectContainer(spacing:)` + `glassEffectID` for morphing, and system bars, tab bars and sheets, which become glass automatically. Don't imitate glass with custom blur on Apple platforms.
+
+### 8.5 React with real refraction (optional engine: Liquid Glass UI)
+
+[bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) (MIT) is a set of React controls drawn by a WebGL2 lens with spring physics: real bending at the edges, droplet merge/split, sliding tab lens. Use it only when **all** of these hold; otherwise stay with 8.1.
+
+- The deliverable is a live React app (not slides, print, SVG, static HTML, Vue/Svelte or native Apple).
+- The stack is React 19 + Tailwind CSS v4 + an `@/` alias, and the user accepts `@ui-sdk/*` beta dependencies for most components (Button, ActionButton, Card, SlideToConfirm and Badge have none).
+- The user wants motion and refraction, not just the look. For a frosted bar or panel, 8.1 is lighter and fully controllable.
+
+How to use it:
+- Install the real files: `npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/<item>.json`, or install the kit's own agent skill (`npx skills add bilalgursen/liquid-glass`), which holds the component picker and every prop. Don't rewrite its shader or edit its files; style through props, `className` and `--glass-tint`.
+- This skill still decides **where** glass goes and how much: the layer model (section 2), one tinted action, no glass on content, and the medium table (section 9) all apply to the kit's components. A screen built only from glass controls breaks section 2.
+- Mixing: use the kit for the interactive controls and 8.1 tokens for static chrome (nav bar, sidebar), with the same light/dark rule so they match.
+
+Known limits to plan around:
+- Its clear glass samples the page by repainting the DOM into a canvas: no box-shadows, masks, conic gradients, rotation or `::before/::after`, and cross-origin images or video without CORS are left out of the refraction. Put clear glass over same-origin imagery or simple backgrounds.
+- It handles no WebGL2 (CSS fallback) and `prefers-reduced-motion`, but not `prefers-reduced-transparency` or `prefers-contrast`. Add those yourself (opaque surface, 1.5 px border, as in 8.1) and still check 4.5:1 contrast at the worst point.
+- One maintainer, fast-moving; pin the versions the installer adds. Every glass surface costs GPU time: keep the count low and test on an older phone.
 
 ## 9. Applying it to each medium
 
